@@ -1,134 +1,583 @@
-*{
+/* Neo-Brutalism Style */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Roboto:wght@400;700;900&family=Noto+Sans:wght@400;700;900&display=swap');
+
+* {
     box-sizing: border-box;
-    font-family: 'Poppins', sans-serif;
-}
-
-body{
     margin: 0;
+    padding: 0;
 }
 
-.hero-container{
+body {
+    font-family: 'Inter', 'Roboto', 'Noto Sans', sans-serif;
+    background: #f0f0f0;
+    color: #000;
+    min-height: 100vh;
+    padding: 20px;
+    position: relative;
+}
+
+/* Add a paper-like texture to the background */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+        linear-gradient(rgba(0,0,0,.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,0,0,.05) 1px, transparent 1px);
+    background-size: 20px 20px;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.app {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+main {
+    background: #fff;
+    border: 8px solid #000;
+    border-radius: 0;
+    box-shadow: 12px 12px 0px 0px #000;
+    overflow: hidden;
+    padding: 20px;
+    position: relative;
+}
+
+.container {
     display: flex;
-    justify-content: space-around;
+    flex-direction: column;
+    gap: 60px;
+}
+
+/* Header/hero section */
+.hero-container {
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 100px;
-    margin: 0px 300px;
-    padding: 100px 0px 100px 0px;
-}
-
-.hero-text h1{
-    font-size: 50px;
-}
-
-.hero-text p{
-    text-align: justify;
-}
-
-.hero-img img{
-    border-radius: 10px;
-    width: 500px;
-}
-
-.objective-container{
-    justify-content: space-around;
     text-align: center;
-    padding: 0px 300px 100px 300px;
+    padding: 80px 40px;
+    background: #fff;
+    border: 8px solid #000;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 15px 15px 0 0 #000;
+    margin: 40px 0;
+    gap: 40px;
 }
 
-.objective-container h1{
-    font-size: 50px;
+/* Add a decorative element to the hero section */
+.hero-container::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    width: 60px;
+    height: 60px;
+    background: #e74c3c;
+    border: 8px solid #000;
+    z-index: 1;
 }
 
-.education-container{
+.hero-container::after {
+    content: "";
+    position: absolute;
+    bottom: -10px;
+    right: -10px;
+    width: 40px;
+    height: 40px;
+    background: #3498db;
+    border: 8px solid #000;
+    z-index: 1;
+}
+
+.hero-text {
+    position: relative;
+    max-width: 800px;
+    z-index: 2;
+}
+
+.hero-text h1 {
+    font-family: 'Inter', 'Roboto', 'Noto Sans', sans-serif;
+    font-size: 4rem;
+    color: #000;
+    font-weight: 900;
+    margin-bottom: 20px;
+    letter-spacing: -1px;
+    text-transform: uppercase;
+    position: relative;
+    display: inline-block;
+}
+
+.hero-text h1::after {
+    content: "";
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 100%;
+    height: 8px;
+    background: #e74c3c;
+}
+
+.hero-text p {
+    font-size: 1.4rem;
+    color: #000;
+    line-height: 1.6;
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-img {
+    position: relative;
+    z-index: 2;
+    border: 8px solid #3498db;
+    padding: 10px;
+    background: #fff;
+    box-shadow: 15px 15px 0 0 #f1c40f;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+}
+
+.hero-img:hover {
+    transform: translate(-5px, -5px);
+    box-shadow: 20px 20px 0 0 #e67e22;
+}
+
+.hero-img img {
+    width: 300px;
+    height: 300px;
+    border-radius: 20px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Objective section */
+.objective-container {
+    text-align: center;
+    padding: 60px 40px;
+    background: #fff;
+    border: 8px solid #000;
+    position: relative;
+    box-shadow: 15px 15px 0 0 #000;
+    margin: 40px 0;
+}
+
+.objective-container h1 {
+    font-family: 'Inter', 'Roboto', 'Noto Sans', sans-serif;
+    font-size: 2.5rem;
+    color: #000;
+    font-weight: 900;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    position: relative;
+    display: inline-block;
+}
+
+.objective-container h1::after {
+    content: "";
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 8px;
+    background: #f39c12;
+}
+
+.objective-container p {
+    font-size: 1.3rem;
+    color: #000;
+    max-width: 900px;
+    margin: 30px auto 0;
+    line-height: 1.8;
+    position: relative;
+}
+
+/* Education section */
+.education-container {
     display: flex;
-    justify-content: space-around;
+    flex-direction: column;
     align-items: center;
-    margin: 0px 300px;
-    gap: 200px;
-    padding: 0px 0px 100px 0px;
+    gap: 40px;
+    padding: 60px 40px;
+    background: #fff;
+    border: 8px solid #000;
+    position: relative;
+    box-shadow: 15px 15px 0 0 #000;
+    margin: 40px 0;
 }
 
-.education-text h1{
-    font-size: 50px;
+.education-container h1 {
+    font-family: 'Inter', 'Roboto', 'Noto Sans', sans-serif;
+    font-size: 2.5rem;
+    color: #000;
+    font-weight: 900;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    position: relative;
+    display: inline-block;
 }
 
-.education-detail{
-    width: 1200px;
+.education-container h1::after {
+    content: "";
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 8px;
+    background: #2ecc71;
 }
 
-.skill-container{
+.education-summary, .education-detail {
+    width: 100%;
+    max-width: 800px;
     text-align: center;
 }
 
-.skill-container h1{
-    font-size: 50px;
+.education-summary h2 {
+    font-family: 'Inter', 'Roboto', 'Noto Sans', sans-serif;
+    font-size: 1.8rem;
+    color: #000;
+    margin-bottom: 20px;
+    font-weight: 800;
 }
 
-.list-skill-item{
+.education-summary p, .education-detail-text li {
+    font-size: 1.2rem;
+    color: #000;
+    margin: 15px 0;
+    line-height: 1.8;
+    list-style: none;
+}
+
+/* Skills section */
+.skill-container {
+    text-align: center;
+    padding: 60px 40px;
+    background: #fff;
+    border: 8px solid #000;
+    position: relative;
+    box-shadow: 15px 15px 0 0 #000;
+    margin: 40px 0;
+}
+
+.skill-container h1 {
+    font-family: 'Inter', 'Roboto', 'Noto Sans', sans-serif;
+    font-size: 2.5rem;
+    color: #000;
+    font-weight: 900;
+    margin-bottom: 50px;
+    text-transform: uppercase;
+    position: relative;
+    display: inline-block;
+}
+
+.skill-container h1::after {
+    content: "";
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 8px;
+    background: #9b59b6;
+}
+
+.list-skill-item {
     display: flex;
-    justify-content: space-around;
-    margin: 0px 300px;
-    padding: 0px 0px 100px 0px;
-    gap: 200px;
+    flex-direction: column;
+    gap: 50px;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0;
+}
+
+.skill-detail {
+    background: #fff;
+    border: 6px solid #000;
+    padding: 30px;
+    position: relative;
+    box-shadow: 10px 10px 0 0 #000;
+}
+
+.skill-detail h2 {
+    font-family: 'Inter', 'Roboto', 'Noto Sans', sans-serif;
+    font-size: 1.8rem;
+    color: #000;
+    margin-bottom: 20px;
+    font-weight: 800;
+    text-transform: uppercase;
+    position: relative;
+    display: inline-block;
+}
+
+.skill-detail h2::after {
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 50px;
+    height: 6px;
+    background: #e67e22;
+}
+
+.skill-detail p, .skill-detail ul li {
+    font-size: 1.2rem;
+    color: #000;
+    line-height: 1.8;
+}
+
+/* Experience section */
+.experience-container {
     text-align: center;
+    padding: 60px 40px;
+    background: #fff;
+    border: 8px solid #000;
+    position: relative;
+    box-shadow: 15px 15px 0 0 #000;
+    margin: 40px 0;
 }
 
-.list-skill-item ul{
-    text-align: justify;
+.experience-container h1 {
+    font-family: 'Inter', 'Roboto', 'Noto Sans', sans-serif;
+    font-size: 2.5rem;
+    color: #000;
+    font-weight: 900;
+    margin-bottom: 50px;
+    text-transform: uppercase;
+    position: relative;
+    display: inline-block;
 }
 
-.experience-container{
-    text-align: center;
+.experience-container h1::after {
+    content: "";
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 8px;
+    background: #e74c3c;
 }
 
-.experience-container h1{
-    font-size: 50px;
+.list-experience-item {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0;
 }
 
-.experience-detail-info ul li{
-    line-height: 2;
+.experience-detail {
+    background: #fff;
+    border: 6px solid #000;
+    padding: 30px;
+    position: relative;
+    box-shadow: 10px 10px 0 0 #000;
 }
 
-.list-experience-container{
+.company {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    padding: 0 20px;
+}
+
+.company-img {
+    flex-shrink: 0;
+    border: 4px solid #000;
+    padding: 8px;
+    background: #fff;
+    box-shadow: 6px 6px 0 0 #000;
+}
+
+.company-img img {
+    width: 120px;
+    height: 60px;
+    object-fit: contain;
+    border-radius: 0;
+}
+
+.company-name h2 {
+    font-family: 'Inter', 'Roboto', 'Noto Sans', sans-serif;
+    font-size: 1.6rem;
+    color: #000;
+    margin: 0;
+    flex: 1;
+    min-width: 200px;
+    word-break: break-word;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+/* Contact section */
+.contact-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    padding: 60px 40px;
+    background: #fff;
+    border: 8px solid #000;
+    position: relative;
+    box-shadow: 15px 15px 0 0 #000;
+    margin: 40px 0;
+}
+
+.contact-text h1 {
+    font-family: 'Inter', 'Roboto', 'Noto Sans', sans-serif;
+    font-size: 2.5rem;
+    color: #000;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    position: relative;
+    display: inline-block;
+}
+
+.contact-text h1::after {
+    content: "";
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 8px;
+    background: #3498db;
+}
+
+.contact-text ul li {
+    font-size: 1.4rem;
+    color: #000;
+    margin: 20px 0;
+    line-height: 1.8;
+    list-style: none;
+    position: relative;
+    padding-left: 30px;
+}
+
+.contact-text ul li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    top: 0;
+    background: #000;
+    color: #fff;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+/* Social icons */
+.social-icons {
     display: flex;
     justify-content: center;
+    gap: 30px;
+    margin-top: 30px;
+    padding: 0;
 }
 
-.list-experience-item{
-    display: flex;
+.social-icons a {
+    display: inline-flex;
+    align-items: center;
     justify-content: center;
-    margin: 0px 300px;
-    padding: 0px 0px 100px 0px;
-    gap: 200px;
-    width: 500px;
+    width: 70px;
+    height: 70px;
+    background: #000;
+    color: #fff;
+    transition: none;
+    text-decoration: none;
+    border: 5px solid #000;
+    font-size: 1.8rem;
+    box-shadow: 8px 8px 0 0 #000;
+    position: relative;
 }
 
-.experience-detail{
-    
+.social-icons a:hover {
+    background: #fff;
+    color: #000;
+    box-shadow: 8px 8px 0 0 #000, 12px 12px 0 0 #3498db;
+    transform: translate(-4px, -4px);
 }
 
-.company-img img{
-    width: 350px;
-    height: 100px;
+/* Accessibility improvements */
+h1, h2, h3 {
+    font-weight: 900;
 }
 
-.contact-container{
-    display: flex;
-    justify-content: space-around;
-    padding: 0px 0px 50px 0px;
-    gap: 200px;
-    text-align: center;
-    line-height: 2;
-}
+/* Media queries for better responsiveness */
+@media (max-width: 768px) {
+    .hero-text h1 {
+        font-size: 2.5rem;
+    }
 
-.contact-text{
-    text-align: justify;
-}
+    .objective-container h1,
+    .education-text h1,
+    .skill-container h1,
+    .experience-container h1,
+    .contact-text h1 {
+        font-size: 2rem;
+    }
 
-.contact-text h1{
-    font-size: 50px;
-}
+    .hero-container,
+    .objective-container,
+    .education-container,
+    .skill-container,
+    .experience-container,
+    .contact-container {
+        padding: 40px 20px;
+        box-shadow: 10px 10px 0 0 #000;
+    }
 
-.contact-text ul li{
-    font-size: 20px;
+    .hero-text h1::after {
+        height: 6px;
+    }
+
+    .objective-container h1::after,
+    .education-container h1::after,
+    .skill-container h1::after,
+    .experience-container h1::after,
+    .contact-text h1::after {
+        width: 150px;
+        height: 6px;
+    }
+
+    .list-skill-item,
+    .list-experience-item {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .company {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+
+    .hero-img {
+        order: -1; /* Move image above text on mobile */
+    }
+
+    .social-icons {
+        gap: 20px;
+    }
+
+    .social-icons a {
+        width: 60px;
+        height: 60px;
+        font-size: 1.5rem;
+    }
 }
